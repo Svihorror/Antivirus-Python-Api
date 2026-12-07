@@ -1,0 +1,7 @@
+# Local VirusTotal key and cached scan reports
+virustotal_api_key.txt
+cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
