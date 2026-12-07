@@ -13,6 +13,8 @@ The local Python environment is created in `.venv/`: its interpreter is `.venv/S
 
 On first run, the program creates `virustotal_api_key.txt` beside `scanner.py`. Paste your VirusTotal API key into that file and save it. Then choose **files**, a **folder**, or **ZIP** archive(s). ZIP files are extracted only to a temporary folder and deleted when scanning finishes.
 
+At the end of a batch, the app displays counts for **Virus**, **Safe**, **Suspicious**, **Unknown**, and **Pending**, and saves a timestamped `scan-report-*.txt` summary. By default, summaries go to the local `reports/` folder. Use **Choose report folder…** to select a Google Drive/Dropbox desktop-synced `reports` folder if you want the summaries to sync to cloud storage. The app writes to the local synced folder; it does not sign in to Drive or Dropbox itself.
+
 For manual setup instead, run `py -m pip install -r requirements.txt` and `py scanner.py` on Windows, or `python3 -m pip install -r requirements.txt` and `python3 scanner.py` on Linux.
 
 ## Google Drive and Dropbox
@@ -21,7 +23,8 @@ Choose the folder where the Google Drive or Dropbox desktop app syncs your files
 
 ## Cache, privacy, and limits
 
-- Results are cached in `cache/reports/` by SHA-256 so a completed report can be reused. The script does **not** keep copies of uploaded files. The API key and cache are excluded from Git.
+- Per-file results are cached in `cache/reports/` by SHA-256. Batch summaries go to `reports/` by default. The script does **not** keep copies of uploaded files. The API key, cache, report output, and report-folder setting are excluded from Git.
+- A file is labeled **Safe** only when VirusTotal returns engine results with zero malicious and suspicious detections. Missing/empty engine stats are labeled **Unknown**, not safe. Older cache entries with missing stats are refreshed from VirusTotal when possible.
 - VirusTotal receives the file contents when a new file is submitted. Do not scan private or sensitive files unless you are comfortable sharing them with VirusTotal under your account's terms.
 - Standard file uploads are limited to 32 MB in this script. ZIP extraction is limited to 2,000 entries and 500 MB unpacked to reduce zip-bomb risk.
 - VirusTotal API keys have account-specific quotas and rate limits. If a scan is submitted but not finished after about 30 seconds, the app prints a VirusTotal link; open it later for the result.
