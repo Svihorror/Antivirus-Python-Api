@@ -1,4 +1,4 @@
-# Sims 4 Mods — VirusTotal scanner
+# VirusTotal scanner
 
 A small desktop scanner in one Python script (`scanner.py`). It uses the official [VirusTotal `vt-py` client](https://github.com/VirusTotal/vt-py), scans files you choose, recursively scans folders, and safely unpacks ZIP files into a temporary directory before scanning their contents. It accepts any regular file type (including `.package`, `.ts4script`, PDF, PNG, JPG, and others).
 
